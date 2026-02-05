@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>재고 관리 시스템</title>
+    <style>
+        body { font-family: sans-serif; padding: 30px; background: #f4f4f4; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .upload-box { background: #eef7ff; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .file-list { margin-bottom: 20px; }
+        .file-btn { display: inline-block; padding: 8px 15px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; margin-right: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #3498db; color: white; padding: 10px; }
+        td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        tr:nth-child(even) { background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📦 사일로 재고 현황 시스템</h1>
+        
+        <div class="upload-box">
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <strong>새 데이터 업로드:</strong> 
+                <input type="file" name="file">
+                <input type="submit" value="업로드하기">
+            </form>
+        </div>
+
+        <div class="file-list">
+            <strong>조회할 파일 선택:</strong><br><br>
+            {% for f in files %}
+                <a href="/view/{{ f }}" class="file-btn">{{ f }}</a>
+            {% endfor %}
+        </div>
+
+        {% if data %}
+            <h3>📄 현재 조회 중인 파일: {{ current_file }}</h3>
+            <table>
+                <thead>
+                    <tr>
+                        {% for col in columns %}
+                            <th>{{ col }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                        <tr>
+                            {% for col in columns %}
+                                <td>{{ row[col] }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+</body>
+</html>
